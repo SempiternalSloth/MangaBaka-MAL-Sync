@@ -42,11 +42,18 @@ function proxyFetch(url, options = {}) {
     return fetch(PROXY + encodeURIComponent(url), options);
 }
 
+function formatLogDates(text) {
+    return String(text ?? '').replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (match, year, day, month) => {
+        if (match === '0000-00-00') return '00-00-0000';
+        return `${day}-${month}-${year}`;
+    });
+}
+
 function logger(msg, type = 'info') {
     logBox.style.display = 'block';
     const entry = document.createElement('div');
     entry.className = `log-${type}`;
-    entry.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+    entry.innerText = `[${new Date().toLocaleTimeString()}] ${formatLogDates(msg)}`;
     logBox.appendChild(entry);
     logBox.scrollTop = logBox.scrollHeight;
 }
